@@ -869,6 +869,35 @@ img{-webkit-touch-callout:none}
 }
 @supports (padding:max(0px)){.tabbar{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}}
 </style>
+<style id="fix9-notes">
+/* compact, fixed-size note bubbles: long text never grows the bubble */
+.nt{width:80px}
+.nt-b{width:fit-content;max-width:76px;min-width:40px;padding:6px 9px;border-radius:18px;text-align:center;justify-content:center;gap:4px;line-height:1.25;overflow:visible}
+.nt-b img{width:16px;height:16px;border-radius:4px}
+.nt-c{max-width:56px;align-items:center;text-align:center}
+.nt-b:not(:has(img)) .nt-c{max-width:58px}
+.nt-c>span:not(.nt-s),.nt-c:has(.nt-s)>span:not(.nt-s){-webkit-line-clamp:2!important;line-clamp:2!important;text-align:center;max-height:2.5em}
+.nt-s{max-width:56px;font-size:10.5px;text-align:center}
+.nts-home{padding-top:16px;align-items:flex-end;overflow-y:visible}
+</style>
+<style id="fix10-notes">
+/* one line only in the bubble, full text opens on tap */
+.nt-c>span:not(.nt-s),.nt-c:has(.nt-s)>span:not(.nt-s){display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60px;max-height:none}
+.nt-b{max-width:80px;padding:6px 10px}
+.nt-c,.nt-b:not(:has(img)) .nt-c{max-width:60px}
+.nt-s{max-width:60px}
+/* notes closer to the logo / chat title */
+.feed-top{padding-bottom:0!important}
+.nts-home{padding-top:2px!important;margin-top:-2px}
+.nts{min-height:0!important;padding-top:2px}
+.hub-top{padding-bottom:0}
+</style>
+<style id="fix11-notes">
+.nt-b:has(img) .nt-c{max-width:46px;min-width:0;flex:0 1 auto;overflow:hidden}
+.nt-b:has(img) .nt-c>span,.nt-b:has(img) .nt-s{max-width:46px!important}
+.nt-b img{flex:none}
+.nts-home{padding-top:8px!important}
+</style>
 </head>
 <body>
 
