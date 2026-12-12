@@ -2,7 +2,7 @@
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 
-/* tapping a notification: focus the open BHT tab (or open one) and tell it what to show */
+/* tapping a notification: focus the open BHT tab (or open one) and show the right page */
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var data = e.notification.data || {};
@@ -15,18 +15,36 @@ self.addEventListener('notificationclick', function (e) {
           return c.focus();
         }
       }
-      return self.clients.openWindow('./');
+      /* app was closed: pass the page in the address */
+      return self.clients.openWindow(data.page ? './?go=' + encodeURIComponent(data.page) : './');
     })
   );
 });
 
-/* ready for real push later (needs a server): shows whatever payload it receives */
+/* for real push later (needs a server). payload: { type, title, body, tag, data } */
+var KINDS = {
+  call:         { title: '📞 Incoming call',   page: 'chat', ring: true },
+  missed_call:  { title: '📞 Missed call',     page: 'chat' },
+  dm:           { title: '💬 New message',     page: 'chat' },
+  voice:        { title: '🎤 Voice message',   page: 'chat' },
+  story_reply:  { title: '📖 Story reply',     page: 'chat' },
+  dm_like:      { title: '❤️ Liked your message', page: 'chat' },
+  chat:         { title: '💬 General Chat',    page: 'chat' },
+  follow:       { title: '👤 New follower' },
+  post:         { title: '📢 New post on BHT' }
+};
 self.addEventListener('push', function (e) {
   var d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'BHT', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'BHT', {
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
+  var k = KINDS[d.type] || {};
+  var data = d.data || {};
+  if (!data.page && k.page) data.page = k.page;
+  e.waitUntil(self.registration.showNotification(d.title || k.title || 'BHT', {
     body: d.body || '',
-    tag: d.tag || 'bht',
-    data: d.data || {}
+    tag: d.tag || 'bht-' + (d.type || 'general'),
+    renotify: true,
+    requireInteraction: !!k.ring,
+    vibrate: k.ring ? [300, 150, 300, 150, 300] : [120],
+    data: data
   }));
 });
