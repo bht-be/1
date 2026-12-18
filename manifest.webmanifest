@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "BHT — Be Honest and True",
+  "short_name": "BHT",
+  "description": "Share your thoughts anonymously with people from your city",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#ff4458",
+  "background_color": "#ffffff",
+  "categories": ["social", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Messages", "url": "./?go=chat" },
+    { "name": "BHT Pulse", "url": "./pulse.html" },
+    { "name": "BHT Games", "url": "./games.html" }
+  ]
+}
